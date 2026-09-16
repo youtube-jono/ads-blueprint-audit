@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# script caches: raw API pulls, staged negatives, the geocode and Lighthouse caches, the audit config
+code/cache/
+
+# render_check.py output
+screenshots/
+
+# what /audit writes for you - yours, never tracked
+audit-report.md
+audit-report*.html
+assets/
+negatives-log.md
+ads-live.md
+ads-pending.md
