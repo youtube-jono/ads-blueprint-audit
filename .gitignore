@@ -15,9 +15,9 @@ code/cache/
 screenshots/
 
 # what /audit writes for you - yours, never tracked
-audit-report.md
-audit-report*.html
-assets/
-negatives-log.md
-ads-live.md
-ads-pending.md
+/audit-report.md
+/audit-report*.html
+/assets/
+/negatives-log.md
+/ads-live.md
+/ads-pending.md

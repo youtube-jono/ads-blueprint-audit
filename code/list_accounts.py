@@ -8,6 +8,7 @@ Usage: python3 code/list_accounts.py [--days 30]
 """
 import argparse
 import datetime
+import logging
 import os
 import sys
 
@@ -15,6 +16,7 @@ from dotenv import load_dotenv
 from google.ads.googleads.client import GoogleAdsClient
 
 load_dotenv()
+logging.getLogger("google.ads.googleads.client").setLevel(logging.ERROR)  # a deactivated account is a line below, not a stack of fault logs
 
 REQUIRED = ("GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN")
 CUSTOMER_QUERY = ("SELECT customer.id, customer.descriptive_name, customer.manager, "
@@ -63,6 +65,14 @@ def children(mcc_id):
     return [str(r.customer_client.id) for r in ga.search(customer_id=str(mcc_id), query=CHILDREN_QUERY)]
 
 
+def reason(e):
+    """The one-line reason Google gives, not the gRPC wrapper around it."""
+    failure = getattr(e, "failure", None)
+    if failure is not None and failure.errors:
+        return failure.errors[0].message
+    return str(e).splitlines()[0][:90]
+
+
 def dashed(cid):
     s = str(cid)
     return f"{s[:3]}-{s[3:6]}-{s[6:]}" if len(s) == 10 else s
@@ -90,7 +100,7 @@ def main():
         try:
             acc = describe(cid, cid, args.days)
         except Exception as e:  # noqa: BLE001 - one unreadable account must not hide the others
-            print(f"  · {dashed(cid)} · could not read: {str(e).splitlines()[0][:90]}")
+            print(f"  · {dashed(cid)} · could not read: {reason(e)}")
             continue
         seen.add(cid)
         print(line(acc, args.days, current))
@@ -103,7 +113,7 @@ def main():
             try:
                 print(line(describe(child, cid, args.days), args.days, current, indent="      "))
             except Exception as e:  # noqa: BLE001
-                print(f"      · {dashed(child)} · could not read: {str(e).splitlines()[0][:90]}")
+                print(f"      · {dashed(child)} · could not read: {reason(e)}")
     print("\nPut the 10 digits of the account to audit in .env as GOOGLE_ADS_CUSTOMER_ID (no dashes).")
     print("Reached through a manager account? Put the manager's 10 digits in GOOGLE_ADS_LOGIN_CUSTOMER_ID.\n")
 
