@@ -2,6 +2,8 @@
 
 Find it, price it, fix it. One Claude Code command that reads your Google Ads account through the API, puts a dollar figure on every leak, builds a dashboard you can actually read, then fixes the list after one approval. Dry runs shown, nothing enabled, nothing deleted, your ads and pages never rewritten.
 
+Want the walkthrough, more free blueprints and the prompts from my other videos? Join the [free Automatable community](https://jonocatliff.com/skool-free/github/ads-blueprint-audit).
+
 ```
 git clone https://github.com/youtube-jono/ads-blueprint-audit.git
 cd ads-blueprint-audit
@@ -36,4 +38,6 @@ Stuck on an error? Every one is in `references/google-ads-setup.md` with its fix
 
 Built for local service businesses. E-commerce or something else? It still runs - take the thresholds with a grain of salt.
 
-Some fixes route to commands in the full blueprint (landing pages, ad copy, keyword restructures, the daily search-terms pass). Claude names them on the checklist and leaves them for you. Everything I teach publicly is free. The rest lives in the community: https://www.skool.com/automatable-free/about
+Some fixes route to commands in the full blueprint (landing pages, ad copy, keyword restructures, the daily search-terms pass). Claude names them on the checklist and leaves them for you. Everything I teach publicly is free. The rest lives in the community: https://jonocatliff.com/skool-free/github/ads-blueprint-audit
+
+The paid community helps you optimize it: the full 18-part landing page, the daily search-terms pass, the fortnightly ad tests, and 5 live calls a week with me. Get started on a free 7-day trial: https://jonocatliff.com/skool/github/ads-blueprint-audit
